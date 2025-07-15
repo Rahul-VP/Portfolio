@@ -87,109 +87,259 @@ const Projects = () => {
             ))}
           </div>
 
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
-              <Card 
-                key={project.id} 
-                className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border border-border/50 overflow-hidden"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
-                  {project.featured && (
-                    <div className="absolute top-4 right-4">
-                      <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white">
-                        <Star className="h-3 w-3 mr-1" />
-                        Featured
-                      </Badge>
-                    </div>
-                  )}
-                  
-                  {/* Quick Actions */}
-                  <div className="absolute bottom-4 left-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="flex-1 bg-white/90 hover:bg-white text-gray-900"
-                      asChild
-                    >
-                      <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Live Demo
-                      </a>
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="flex-1 bg-white/90 hover:bg-white text-gray-900"
-                      asChild
-                    >
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-4 w-4 mr-1" />
-                        Code
-                      </a>
-                    </Button>
-                  </div>
-                </div>
+          {/* Carousel Controls */}
+          <div className="flex justify-center items-center gap-4 animate-in slide-in-from-bottom-5 duration-1000">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsAutoPlay(!isAutoPlay)}
+              className="flex items-center gap-2"
+            >
+              {isAutoPlay ? (
+                <>
+                  <Pause className="h-4 w-4" />
+                  Pause
+                </>
+              ) : (
+                <>
+                  <Play className="h-4 w-4" />
+                  Play
+                </>
+              )}
+            </Button>
+            <span className="text-sm text-muted-foreground">
+              {filteredProjects.length} projects • Auto-loop {isAutoPlay ? 'ON' : 'OFF'}
+            </span>
+          </div>
 
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">
-                    {project.title}
-                  </CardTitle>
-                </CardHeader>
+          {/* Projects Carousel */}
+          <div className="max-w-6xl mx-auto">
+            <Carousel
+              setApi={setApi}
+              opts={{
+                align: "start",
+                loop: true,
+                dragFree: true,
+                skipSnaps: false,
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-2 md:-ml-4">
+                {filteredProjects.map((project, index) => (
+                  <CarouselItem key={project.id} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                    <Card className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-border/50 overflow-hidden h-full">
+                      <div className="relative overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        
+                        {project.featured && (
+                          <div className="absolute top-4 right-4">
+                            <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg">
+                              <Star className="h-3 w-3 mr-1" />
+                              Featured
+                            </Badge>
+                          </div>
+                        )}
+                        
+                        {/* Quick Actions */}
+                        <div className="absolute bottom-4 left-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="flex-1 bg-white/90 hover:bg-white text-gray-900 backdrop-blur-sm"
+                            asChild
+                          >
+                            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="h-4 w-4 mr-1" />
+                              Live Demo
+                            </a>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="flex-1 bg-white/90 hover:bg-white text-gray-900 backdrop-blur-sm"
+                            asChild
+                          >
+                            <a href={project.github} target="_blank" rel="noopener noreferrer">
+                              <Github className="h-4 w-4 mr-1" />
+                              Code
+                            </a>
+                          </Button>
+                        </div>
+                      </div>
 
-                <CardContent className="space-y-4">
-                  <p className="text-muted-foreground leading-relaxed">
-                    {project.description}
-                  </p>
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-xl group-hover:text-primary transition-colors line-clamp-2">
+                          {project.title}
+                        </CardTitle>
+                      </CardHeader>
 
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map(tech => (
-                      <Badge 
-                        key={tech} 
-                        variant="secondary" 
-                        className="text-xs hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
-                        onClick={() => setFilter(tech)}
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
+                      <CardContent className="space-y-4 flex-1 flex flex-col">
+                        <p className="text-muted-foreground leading-relaxed flex-1 line-clamp-3">
+                          {project.description}
+                        </p>
 
-                  <div className="flex gap-2 pt-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
-                      asChild
-                    >
-                      <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Live Demo
-                      </a>
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
-                      asChild
-                    >
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-4 w-4 mr-1" />
-                        GitHub
-                      </a>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.slice(0, 3).map(tech => (
+                            <Badge 
+                              key={tech} 
+                              variant="secondary" 
+                              className="text-xs hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                              onClick={() => setFilter(tech)}
+                            >
+                              {tech}
+                            </Badge>
+                          ))}
+                          {project.technologies.length > 3 && (
+                            <Badge variant="outline" className="text-xs">
+                              +{project.technologies.length - 3} more
+                            </Badge>
+                          )}
+                        </div>
+
+                        <div className="flex gap-2 pt-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
+                            asChild
+                          >
+                            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="h-4 w-4 mr-1" />
+                              Demo
+                            </a>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
+                            asChild
+                          >
+                            <a href={project.github} target="_blank" rel="noopener noreferrer">
+                              <Github className="h-4 w-4 mr-1" />
+                              Code
+                            </a>
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </CarouselItem>
+                ))}
+                
+                {/* Duplicate projects for seamless loop */}
+                {filteredProjects.map((project, index) => (
+                  <CarouselItem key={`${project.id}-duplicate`} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                    <Card className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-border/50 overflow-hidden h-full">
+                      <div className="relative overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        
+                        {project.featured && (
+                          <div className="absolute top-4 right-4">
+                            <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg">
+                              <Star className="h-3 w-3 mr-1" />
+                              Featured
+                            </Badge>
+                          </div>
+                        )}
+                        
+                        {/* Quick Actions */}
+                        <div className="absolute bottom-4 left-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="flex-1 bg-white/90 hover:bg-white text-gray-900 backdrop-blur-sm"
+                            asChild
+                          >
+                            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="h-4 w-4 mr-1" />
+                              Live Demo
+                            </a>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="flex-1 bg-white/90 hover:bg-white text-gray-900 backdrop-blur-sm"
+                            asChild
+                          >
+                            <a href={project.github} target="_blank" rel="noopener noreferrer">
+                              <Github className="h-4 w-4 mr-1" />
+                              Code
+                            </a>
+                          </Button>
+                        </div>
+                      </div>
+
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-xl group-hover:text-primary transition-colors line-clamp-2">
+                          {project.title}
+                        </CardTitle>
+                      </CardHeader>
+
+                      <CardContent className="space-y-4 flex-1 flex flex-col">
+                        <p className="text-muted-foreground leading-relaxed flex-1 line-clamp-3">
+                          {project.description}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {project.technologies.slice(0, 3).map(tech => (
+                            <Badge 
+                              key={tech} 
+                              variant="secondary" 
+                              className="text-xs hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                              onClick={() => setFilter(tech)}
+                            >
+                              {tech}
+                            </Badge>
+                          ))}
+                          {project.technologies.length > 3 && (
+                            <Badge variant="outline" className="text-xs">
+                              +{project.technologies.length - 3} more
+                            </Badge>
+                          )}
+                        </div>
+
+                        <div className="flex gap-2 pt-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
+                            asChild
+                          >
+                            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink className="h-4 w-4 mr-1" />
+                              Demo
+                            </a>
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="flex-1 hover:bg-primary hover:text-primary-foreground transition-colors"
+                            asChild
+                          >
+                            <a href={project.github} target="_blank" rel="noopener noreferrer">
+                              <Github className="h-4 w-4 mr-1" />
+                              Code
+                            </a>
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              
+              <CarouselPrevious className="left-2 bg-white/80 hover:bg-white shadow-lg" />
+              <CarouselNext className="right-2 bg-white/80 hover:bg-white shadow-lg" />
+            </Carousel>
           </div>
 
           {/* No Results */}
