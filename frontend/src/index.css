@@ -16,7 +16,62 @@ code {
         monospace;
 }
 
+/* Custom animations */
+@keyframes animate-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
+.animate-spin-slow {
+  animation: animate-spin-slow 3s linear infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles */
+*:focus {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Selection styles */
+::selection {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
 
 @layer base {
   :root {
@@ -74,8 +129,6 @@ code {
     }
 }
 
-
-
 @layer base {
   * {
     @apply border-border;
@@ -83,4 +136,99 @@ code {
   body {
     @apply bg-background text-foreground;
     }
+}
+
+/* Enhanced motion effects */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom utilities */
+.animate-in {
+  animation-name: animate-in;
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+}
+
+.fade-in-50 {
+  animation-name: fade-in;
+  --tw-enter-opacity: 0.5;
+}
+
+.slide-in-from-top-2 {
+  animation-name: slide-in-from-top;
+  --tw-enter-translate-y: -0.5rem;
+}
+
+.slide-in-from-bottom-5 {
+  animation-name: slide-in-from-bottom;
+  --tw-enter-translate-y: 1.25rem;
+}
+
+.slide-in-from-left-5 {
+  animation-name: slide-in-from-left;
+  --tw-enter-translate-x: -1.25rem;
+}
+
+.slide-in-from-right-5 {
+  animation-name: slide-in-from-right;
+  --tw-enter-translate-x: 1.25rem;
+}
+
+@keyframes animate-in {
+  from {
+    opacity: var(--tw-enter-opacity, 0);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1)) rotate(var(--tw-enter-rotate, 0));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(var(--tw-enter-translate-y));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(var(--tw-enter-translate-y));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-left {
+  from {
+    transform: translateX(var(--tw-enter-translate-x));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(var(--tw-enter-translate-x));
+  }
+  to {
+    transform: translateX(0);
+  }
 }
