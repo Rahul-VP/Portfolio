@@ -8,6 +8,8 @@ import { ExternalLink, Github, Filter, Star, Play, Pause } from 'lucide-react';
 
 const Projects = () => {
   const [filter, setFilter] = useState('all');
+  const [isAutoPlay, setIsAutoPlay] = useState(true);
+  const [api, setApi] = useState(null);
   const { projects } = portfolioData;
 
   const filteredProjects = filter === 'all' 
@@ -17,6 +19,29 @@ const Projects = () => {
       : projects.filter(p => p.technologies.includes(filter));
 
   const allTechnologies = [...new Set(projects.flatMap(p => p.technologies))];
+
+  // Auto-play functionality
+  useEffect(() => {
+    if (!api || !isAutoPlay) return;
+
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 4000); // Change slide every 4 seconds
+
+    return () => clearInterval(interval);
+  }, [api, isAutoPlay]);
+
+  // Handle carousel API
+  useEffect(() => {
+    if (!api) return;
+
+    api.on('select', () => {
+      // Reset to first slide when reaching the end for infinite loop
+      if (!api.canScrollNext()) {
+        setTimeout(() => api.scrollTo(0), 100);
+      }
+    });
+  }, [api]);
 
   return (
     <div className="py-20">
