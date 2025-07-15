@@ -21,6 +21,11 @@ const SEO = () => {
       description: 'Explore my portfolio of web development projects including e-commerce platforms, task management apps, and analytics dashboards. Built with React, Node.js, and modern technologies.',
       keywords: 'portfolio projects, web development, react projects, node.js applications, full stack projects'
     },
+    '/certificates': {
+      title: 'Certifications by Rahul V P - Professional Credentials & Skills',
+      description: 'View my professional certifications from AWS, Google Cloud, Microsoft Azure, and other leading technology companies. Validated expertise in cloud computing and web development.',
+      keywords: 'professional certifications, aws certified, google cloud, azure, react certification, web development credentials'
+    },
     '/contact': {
       title: 'Contact Rahul V P - Hire Software Developer',
       description: 'Get in touch with Rahul V P for software development projects, collaborations, or job opportunities. Available for React, Node.js, and full-stack development work.',
