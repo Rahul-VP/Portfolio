@@ -73,6 +73,69 @@ export const portfolioData = {
     }
   ],
   
+  certificates: [
+    {
+      id: 1,
+      title: "AWS Certified Solutions Architect",
+      description: "Professional certification demonstrating expertise in designing distributed systems and architectures on AWS cloud platform.",
+      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop",
+      issuer: "Amazon Web Services",
+      issueDate: "2024",
+      validUntil: "2027",
+      credentialId: "AWS-SAA-2024-001",
+      liveDemo: "https://credly.com/badges/aws-saa-rahulvp",
+      featured: true
+    },
+    {
+      id: 2,
+      title: "Google Cloud Professional Developer",
+      description: "Certification validating skills in developing scalable and highly available applications using Google Cloud Platform services.",
+      image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&h=400&fit=crop",
+      issuer: "Google Cloud",
+      issueDate: "2023",
+      validUntil: "2025",
+      credentialId: "GCP-PD-2023-456",
+      liveDemo: "https://google.accredible.com/rahulvp-gcp",
+      featured: true
+    },
+    {
+      id: 3,
+      title: "Microsoft Azure Fundamentals",
+      description: "Foundational certification demonstrating knowledge of Azure services, workloads, security, and governance.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      issuer: "Microsoft",
+      issueDate: "2023",
+      validUntil: "2026",
+      credentialId: "MS-AZ-900-789",
+      liveDemo: "https://learn.microsoft.com/en-us/users/rahulvp/credentials/az-900",
+      featured: false
+    },
+    {
+      id: 4,
+      title: "React Professional Certificate",
+      description: "Advanced certification covering React ecosystem, including hooks, context, testing, and performance optimization.",
+      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop",
+      issuer: "Meta (Facebook)",
+      issueDate: "2023",
+      validUntil: "2025",
+      credentialId: "META-REACT-2023-012",
+      liveDemo: "https://coursera.org/verify/professional-cert/rahulvp-react",
+      featured: true
+    },
+    {
+      id: 5,
+      title: "Full Stack Web Development",
+      description: "Comprehensive certification covering modern web development technologies, databases, and deployment strategies.",
+      image: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&h=400&fit=crop",
+      issuer: "freeCodeCamp",
+      issueDate: "2022",
+      validUntil: "Lifetime",
+      credentialId: "FCC-FULLSTACK-2022-345",
+      liveDemo: "https://freecodecamp.org/certification/rahulvp/full-stack",
+      featured: false
+    }
+  ],
+  
   social: {
     github: "https://github.com/rahulvp",
     linkedin: "https://linkedin.com/in/rahulvp",
