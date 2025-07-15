@@ -136,11 +136,18 @@ const Home = () => {
               ))}
             </div>
             
-            <Link to="/about">
-              <Button variant="outline" className="mt-8">
-                Learn More About Me
-              </Button>
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+              <Link to="/about">
+                <Button variant="outline">
+                  Learn More About Me
+                </Button>
+              </Link>
+              <Link to="/certificates">
+                <Button variant="outline">
+                  View My Certifications
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
