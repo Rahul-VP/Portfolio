@@ -44,7 +44,7 @@ const Certificates = () => {
   }, [api]);
 
   return (
-    <div className="py-20">
+    <section id="certificates" className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-12">
           {/* Header */}
@@ -58,61 +58,6 @@ const Certificates = () => {
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               Professional certifications that validate my expertise and commitment to continuous learning in technology.
             </p>
-          </div>
-
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap justify-center gap-3 animate-in slide-in-from-bottom-5 duration-1000">
-            <Button
-              variant={filter === 'all' ? 'default' : 'outline'}
-              onClick={() => setFilter('all')}
-              className="transition-all duration-200 hover:scale-105"
-            >
-              <Filter className="h-4 w-4 mr-2" />
-              All Certificates
-            </Button>
-            <Button
-              variant={filter === 'featured' ? 'default' : 'outline'}
-              onClick={() => setFilter('featured')}
-              className="transition-all duration-200 hover:scale-105"
-            >
-              <Star className="h-4 w-4 mr-2" />
-              Featured
-            </Button>
-            {allIssuers.slice(0, 3).map(issuer => (
-              <Button
-                key={issuer}
-                variant={filter === issuer ? 'default' : 'outline'}
-                onClick={() => setFilter(issuer)}
-                className="transition-all duration-200 hover:scale-105"
-              >
-                {issuer}
-              </Button>
-            ))}
-          </div>
-
-          {/* Carousel Controls */}
-          <div className="flex justify-center items-center gap-4 animate-in slide-in-from-bottom-5 duration-1000">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsAutoPlay(!isAutoPlay)}
-              className="flex items-center gap-2"
-            >
-              {isAutoPlay ? (
-                <>
-                  <Pause className="h-4 w-4" />
-                  Pause
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" />
-                  Play
-                </>
-              )}
-            </Button>
-            <span className="text-sm text-muted-foreground">
-              {filteredCertificates.length} certificates • Auto-loop {isAutoPlay ? 'ON' : 'OFF'}
-            </span>
           </div>
 
           {/* Certificates Carousel */}
@@ -328,30 +273,9 @@ const Certificates = () => {
             </div>
           )}
 
-          {/* CTA Section */}
-          <div className="text-center space-y-6 pt-12 bg-gradient-to-r from-green-50 to-blue-50 dark:from-gray-900 dark:to-green-900/20 rounded-3xl p-12">
-            <div className="flex justify-center">
-              <Award className="h-12 w-12 text-primary" />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
-              Continuous Learning
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              I'm committed to staying updated with the latest technologies and industry best practices through continuous learning and certification.
-            </p>
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              asChild
-            >
-              <a href="/contact">
-                Let's Connect
-              </a>
-            </Button>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

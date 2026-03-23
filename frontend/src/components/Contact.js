@@ -5,7 +5,8 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { useToast } from '../hooks/use-toast';
-import { submitContactForm, portfolioData } from '../mock';
+import { portfolioData } from '../mock';
+import apiService from '../services/apiService';
 import { 
   Mail, 
   Phone, 
@@ -34,7 +35,7 @@ const Contact = () => {
     setLoading(true);
 
     try {
-      await submitContactForm(formData);
+      await apiService.submitContactForm(formData);
       setSubmitted(true);
       toast({
         title: "Message sent successfully!",
@@ -65,7 +66,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="py-20">
+    <section id="contact" className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-12">
           {/* Header */}
@@ -281,7 +282,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

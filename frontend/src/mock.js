@@ -2,11 +2,12 @@
 export const portfolioData = {
   personal: {
     name: "RAHUL V P",
-    title: "Software Developer",
+    title: "Full-Stack Developer",
     bio: "Passionate software developer with 3+ years of experience building scalable web applications. I love creating clean, efficient code and turning complex problems into elegant solutions.",
-    email: "rahul.vp@example.com",
-    location: "Mumbai, India",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"
+    email: "rahulpoojary082003@gmail.com",
+    location: "Karnataka, India",
+    // Corrected avatar path and extension
+    avatar: require('./assets/rahul08.JPG')
   },
   
   skills: [
@@ -17,63 +18,71 @@ export const portfolioData = {
     { name: "MongoDB", level: 70, color: "bg-gradient-to-r from-green-600 to-green-700" },
     { name: "FastAPI", level: 75, color: "bg-gradient-to-r from-teal-500 to-blue-600" },
     { name: "TypeScript", level: 80, color: "bg-gradient-to-r from-blue-600 to-indigo-600" },
-    { name: "AWS", level: 65, color: "bg-gradient-to-r from-orange-500 to-red-500" }
+    { name: "C", level: 65, color: "bg-gradient-to-r from-orange-500 to-red-500" }
   ],
   
   projects: [
     {
       id: 1,
-      title: "E-Commerce Platform",
-      description: "Full-stack e-commerce solution with React, Node.js, and MongoDB. Features include user authentication, shopping cart, payment integration, and admin dashboard.",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe", "JWT"],
-      liveDemo: "https://demo-ecommerce.example.com",
-      github: "https://github.com/rahulvp/ecommerce-platform",
+      title: "Stock Portfolio Platform",
+      description: "A full-stack web application for managing and tracking stock portfolios in real-time with price alerts, financial news, and interactive analytics.",
+      image: require('./assets/stock.png'),
+      technologies: ["React.js", "Chart.js", "Node.js", "MongoDB", "JWT"],
+      liveDemo: "https://stock-portfolio-ten.vercel.app",
+      github: "https://github.com/Rahul-VP/Stock-Portfolio",
       featured: true
     },
     {
       id: 2,
-      title: "Task Management App",
-      description: "Collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop",
-      technologies: ["React", "Socket.io", "Express", "PostgreSQL"],
-      liveDemo: "https://taskmanager.example.com",
-      github: "https://github.com/rahulvp/task-manager",
+      title: "Indian Medicinal Plant Classifier",
+      description: "A deep learning–based medicinal plant classifier that identifies 80 Indian plant species from leaf images.",
+      image: require('./assets/Plant.png'),
+      technologies: ["Python", "Streamlit", "Jupyter Notebook", "Gemini API"],
+      github: "https://github.com/Rahul-VP/AI-Powered-Herb-Identification",
       featured: true
     },
     {
       id: 3,
-      title: "Weather Dashboard",
-      description: "Interactive weather dashboard with location-based forecasts, historical data visualization, and responsive design.",
-      image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop",
-      technologies: ["React", "Chart.js", "OpenWeather API", "Tailwind CSS"],
-      liveDemo: "https://weather-dashboard.example.com",
-      github: "https://github.com/rahulvp/weather-dashboard",
+      title: "Music Recommender",
+      description: "A modern, feature-rich Angular 17 web application that recommends curated songs based on your current mood.",
+      image: require('./assets/music.png'),
+      technologies: ["Angular", "TypeScript", "Bootstrap 5", "Tailwind CSS"],
+      liveDemo: "https://music-recommender-gilt.vercel.app",
+      github: "https://github.com/Rahul-VP/Music-Recommender",
       featured: false
     },
     {
       id: 4,
-      title: "Social Media Analytics",
-      description: "Analytics dashboard for social media metrics with data visualization, trend analysis, and automated reporting features.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
-      technologies: ["Python", "Flask", "D3.js", "Redis", "Celery"],
-      liveDemo: "https://analytics.example.com",
-      github: "https://github.com/rahulvp/social-analytics",
+      title: "Email Assistant",
+      description: "An intelligent email writing assistant that helps you compose professional and effective emails with AI-powered suggestions.",
+     image: require('./assets/email.png'),
+      technologies: ["React.js", "Spring Boot", "Chrome Extension API", "Gemini API"],
+      github: "https://github.com/Rahul-VP/Email-Assistant",
       featured: true
     },
     {
       id: 5,
-      title: "Recipe Sharing Platform",
-      description: "Community-driven recipe sharing platform with user profiles, ratings, comments, and advanced search functionality.",
-      image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop",
-      technologies: ["React", "FastAPI", "PostgreSQL", "Cloudinary"],
-      liveDemo: "https://recipes.example.com",
-      github: "https://github.com/rahulvp/recipe-platform",
+      title: "Pastebin",
+      description: "Pastebin-Lite is a production-ready MERN web app that lets users create and share text pastes via a unique URL, with optional expiration (TTL) and view limits. It uses Express + MongoDB for persistent storage with atomic view counting, and a React UI to create and view pastes safely (no XSS).",
+      image: require('./assets/Pastebin.png'),
+      technologies: ["React", "Node.js", "MongoDB", "Express"],
+      liveDemo: "https://paste-bin-lite-nine.vercel.app/",
+      github: "https://github.com/Rahul-VP/PasteBin-Lite",
+      featured: false
+    },
+    {
+      id: 6,
+      title: " Spell Checker",
+      description: "A lightweight NLP-based backend that detects spelling mistakes and returns corrected text with suggestions.",
+      image: require('./assets/Spell.png'),
+      technologies: ["Python", "NLTK", "spaCy", "React.js"],
+      liveDemo: "https://spell-checker-lhl0.onrender.com/",
+      github: "https://github.com/Rahul-VP/Spell-Correction-Backend",
       featured: false
     }
   ],
   
-  certificates: [
+  /*certificates: [
     {
       id: 1,
       title: "AWS Certified Solutions Architect",
@@ -84,7 +93,7 @@ export const portfolioData = {
       validUntil: "2027",
       credentialId: "AWS-SAA-2024-001",
       liveDemo: "https://credly.com/badges/aws-saa-rahulvp",
-      featured: true
+      featured: false
     },
     {
       id: 2,
@@ -96,7 +105,7 @@ export const portfolioData = {
       validUntil: "2025",
       credentialId: "GCP-PD-2023-456",
       liveDemo: "https://google.accredible.com/rahulvp-gcp",
-      featured: true
+      featured: false
     },
     {
       id: 3,
@@ -120,7 +129,7 @@ export const portfolioData = {
       validUntil: "2025",
       credentialId: "META-REACT-2023-012",
       liveDemo: "https://coursera.org/verify/professional-cert/rahulvp-react",
-      featured: true
+      featured: false
     },
     {
       id: 5,
@@ -134,36 +143,12 @@ export const portfolioData = {
       liveDemo: "https://freecodecamp.org/certification/rahulvp/full-stack",
       featured: false
     }
-  ],
+  ],*/
   
   social: {
-    github: "https://github.com/rahulvp",
-    linkedin: "https://linkedin.com/in/rahulvp",
+    github: "https://github.com/Rahul-VP",
+    linkedin: "https://www.linkedin.com/in/vprahul/",
     twitter: "https://twitter.com/rahulvp",
-    email: "rahul.vp@example.com"
+    email: "rahulpoojary082003@gmail.com"
   }
-};
-
-// Mock form submission
-export const submitContactForm = async (formData) => {
-  // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
-  
-  // Store in localStorage for demo purposes
-  const existingMessages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-  const newMessage = {
-    id: Date.now(),
-    ...formData,
-    timestamp: new Date().toISOString()
-  };
-  
-  existingMessages.push(newMessage);
-  localStorage.setItem('contactMessages', JSON.stringify(existingMessages));
-  
-  return { success: true, message: "Message sent successfully!" };
-};
-
-// Mock function to get contact messages (for demo)
-export const getContactMessages = () => {
-  return JSON.parse(localStorage.getItem('contactMessages') || '[]');
 };

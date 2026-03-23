@@ -5,10 +5,16 @@ import { Badge } from './ui/badge';
 import { MapPin, Calendar, Award, Code } from 'lucide-react';
 
 const About = () => {
-  const { personal, skills } = portfolioData;
+  const { personal } = portfolioData;
+
+  const aboutParagraphs = [
+    'Hello, I\'m Rahul V P - a full-stack developer with a strong foundation in building scalable and intelligent web applications. I specialize in combining modern frontend technologies like React with robust backend systems using Java and Spring Boot.',
+    'I enjoy working on real-world problems, especially where software meets innovation, such as AI-driven applications and automation systems. From developing REST APIs to designing responsive user interfaces, I focus on writing clean, maintainable code that delivers performance and reliability.',
+    'I\'m constantly learning and exploring new technologies, aiming to build impactful solutions that are both efficient and user-focused.'
+  ];
 
   return (
-    <div className="py-20">
+    <section id="about" className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-20">
           {/* Header */}
@@ -45,9 +51,11 @@ const About = () => {
                 </div>
               </div>
 
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                {personal.bio}
-              </p>
+              <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+                {aboutParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
 
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
@@ -66,59 +74,11 @@ const About = () => {
             </div>
           </div>
 
-          {/* Skills Section */}
-          <div className="space-y-12">
-            <div className="text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
-                Technical Skills
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Here are the technologies and tools I work with to bring ideas to life.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {skills.map((skill, index) => (
-                <Card 
-                  key={skill.name} 
-                  className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border/50"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className="font-semibold text-lg group-hover:text-primary transition-colors">
-                        {skill.name}
-                      </h3>
-                      <Badge variant="secondary" className="text-sm">
-                        {skill.level}%
-                      </Badge>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-                        <div 
-                          className={`h-full ${skill.color} rounded-full transition-all duration-1000 ease-out transform origin-left`}
-                          style={{ 
-                            width: `${skill.level}%`,
-                            animationDelay: `${index * 100}ms`
-                          }}
-                        />
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        {skill.level >= 80 ? 'Expert' : skill.level >= 60 ? 'Advanced' : 'Intermediate'}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
           {/* Experience Timeline */}
           <div className="space-y-12">
             <div className="text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
-                Journey & Experience
+              <h2 className="text-3xl md:text-4xl font-bold leading-[1.2] pb-1 bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
+                Education
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 My professional journey and key milestones in software development.
@@ -134,29 +94,23 @@ const About = () => {
                 <div className="space-y-8">
                   {[
                     {
-                      year: "2024",
-                      title: "Senior Software Developer",
-                      company: "Tech Solutions Inc.",
-                      description: "Leading development of scalable web applications and mentoring junior developers."
+                      year: "JAN 2026",
+                      title: "AI/ML Development",
+                      company: "Experimind Labs Pvt. Ltd.",
+                      description: "Internship focused on developing AI-driven solutions and machine learning models for real-world applications."
                     },
                     {
-                      year: "2022",
-                      title: "Full-Stack Developer",
-                      company: "Digital Innovations Ltd.",
-                      description: "Developed multiple client projects using React, Node.js, and cloud technologies."
+                      year: "2024-Present",
+                      title: "MASTER OF COMPUTER APPLICATIONS",
+                      company: "NMAM INSTITUTE OF TECHNOLOGY, NITTE",
+                      description: "Pursuing advanced studies in computer applications with a focus on software development and emerging technologies."
                     },
                     {
-                      year: "2021",
-                      title: "Junior Developer",
-                      company: "StartUp Hub",
-                      description: "Started my professional journey building responsive web applications and APIs."
+                      year: "2021 - 2024",
+                      title: "Bachelor of Science in Computer Science",
+                      company: "SDM College, Ujire",
+                      description: "Completed undergraduate studies with a strong foundation in programming, algorithms."
                     },
-                    {
-                      year: "2020",
-                      title: "Computer Science Graduate",
-                      company: "University of Technology",
-                      description: "Graduated with honors, specializing in software engineering and web development."
-                    }
                   ].map((item, index) => (
                     <div key={index} className="relative flex items-start space-x-4">
                       <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center shadow-lg">
@@ -185,7 +139,7 @@ const About = () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

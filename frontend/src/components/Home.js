@@ -1,16 +1,55 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { ArrowRight, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { portfolioData } from '../mock';
 
 const Home = () => {
-  const { personal, skills } = portfolioData;
+  const { personal } = portfolioData;
+
+  const technologiesAndTools = [
+    'Java',
+    'Python',
+    'C',
+    'HTML',
+    'CSS',
+    'JavaScript',
+    'TypeScript',
+    'React.js',
+    'Node.js',
+    'Spring Boot',
+    'REST APIs',
+    'TensorFlow',
+    'MySQL',
+    'MongoDB',
+    'Selenium',
+    'Postman',
+    'GitHub',
+    'VS Code',
+    'IntelliJ',
+    'Vercel',
+    'Render',
+    'CI/CD'
+  ];
+
+  const chipStyles = [
+    'from-blue-500 to-indigo-500',
+    'from-indigo-500 to-purple-500',
+    'from-purple-500 to-pink-500',
+    'from-cyan-500 to-blue-500'
+  ];
+
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <div className="relative overflow-hidden">
+    <>
+      <section id="home" className="relative overflow-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center">
+      <div className="relative min-h-[100vh] flex items-center justify-center">
         {/* Background Elements */}
         <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-purple-900/20 dark:to-blue-900/20" />
         <div className="absolute inset-0">
@@ -54,15 +93,14 @@ const Home = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-              <Link to="/projects">
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 group"
-                >
-                  View Projects
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+              <Button 
+                onClick={() => scrollToSection('projects')}
+                size="lg" 
+                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 group"
+              >
+                View Projects
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
               
               <Button 
                 variant="outline" 
@@ -101,52 +139,44 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Skills Preview Section */}
+      {/* Technologies & Tools */}
       <section className="py-20 bg-muted/20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-8">
-            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
-              Skills & Technologies
+          <div className="text-center space-y-10">
+            <h2 className="text-3xl md:text-4xl font-bold leading-[1.2] pb-1 bg-gradient-to-r from-primary via-blue-600 to-purple-600 bg-clip-text text-transparent">
+              Technologies &amp; Tools I Work With
             </h2>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {skills.slice(0, 8).map((skill, index) => (
-                <div
-                  key={skill.name}
-                  className="group relative p-6 bg-card rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-border/50"
-                  style={{ animationDelay: `${index * 100}ms` }}
+
+            <div className="max-w-6xl mx-auto rounded-3xl border border-border/50 bg-card/60 backdrop-blur-sm p-6 md:p-10 shadow-xl">
+              <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+              {technologiesAndTools.map((item, index) => (
+                <span
+                  key={item}
+                  className={`inline-flex items-center rounded-2xl bg-gradient-to-r ${chipStyles[index % chipStyles.length]} px-4 md:px-5 py-2.5 md:py-3 text-sm md:text-base font-semibold tracking-wide text-white shadow-md ring-1 ring-white/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
+                  style={{ animationDelay: `${index * 40}ms` }}
                 >
-                  <div className="text-center space-y-3">
-                    <div className={`h-2 bg-muted rounded-full overflow-hidden`}>
-                      <div 
-                        className={`h-full ${skill.color} rounded-full transition-all duration-1000 ease-out`}
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                    <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">
-                      {skill.name}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      {skill.level}%
-                    </p>
-                  </div>
-                </div>
+                  {item}
+                </span>
               ))}
+              </div>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-              <Link to="/about">
-                <Button variant="outline">
-                  Learn More About Me
-                </Button>
-              </Link>
-              <Link to="/certificates">
-                <Button variant="outline">
-                  View My Certifications
-                </Button>
-              </Link>
+              <Button 
+                variant="outline"
+                onClick={() => scrollToSection('about')}
+              >
+                Learn More About Me
+              </Button>
+              {/* <Button 
+                variant="outline"
+                onClick={() => scrollToSection('certificates')}
+              >
+                View My Certifications
+              </Button> */}
             </div>
           </div>
         </div>
@@ -162,19 +192,18 @@ const Home = () => {
             <p className="text-xl text-white/90 max-w-2xl mx-auto">
               I'm always open to discussing new opportunities and interesting projects.
             </p>
-            <Link to="/contact">
-              <Button 
-                size="lg" 
-                variant="secondary"
-                className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-              >
-                Get in Touch
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              variant="secondary"
+              className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              onClick={() => scrollToSection('contact')}
+            >
+              Get in Touch
+            </Button>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 };
 
