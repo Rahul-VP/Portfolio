@@ -94,13 +94,13 @@ const About = () => {
                 <div className="space-y-8">
                   {[
                     {
-                      year: "JAN 2026",
+                      year: "JAN 2026 - MAY 2026",
                       title: "AI/ML Development",
                       company: "Experimind Labs Pvt. Ltd.",
                       description: "Internship focused on developing AI-driven solutions and machine learning models for real-world applications."
                     },
                     {
-                      year: "2024-Present",
+                      year: "AUG 2024 - JUN 2026",
                       title: "MASTER OF COMPUTER APPLICATIONS",
                       company: "NMAM INSTITUTE OF TECHNOLOGY, NITTE",
                       description: "Pursuing advanced studies in computer applications with a focus on software development and emerging technologies."
